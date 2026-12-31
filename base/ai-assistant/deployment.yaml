@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: ai-assistant
-          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/ai-assistant:048ee7a1cf12678ff0ac6244468efc083aa55697
+          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/ai-assistant:596dfbe92fc04689f9e4fd4e7c01bf7d2f9a885a
           ports:
             - containerPort: 8003
           envFrom:
