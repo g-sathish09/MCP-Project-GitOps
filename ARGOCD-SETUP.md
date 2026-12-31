@@ -13,8 +13,8 @@ This guide covers installing ArgoCD on your EKS cluster, retrieving the initial 
 | Account ID | `508262720940` |
 | OIDC Provider | `oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3` |
 | Namespace | `mcp-platform` |
-| GitOps Repo | `https://github.com/QuntamVector/MCP-Project-GitOps.git` |
-| Services Repo | `https://github.com/QuntamVector/MCP-Project-ALL-services.git` |
+| GitOps Repo | `https://github.com/g-sathish09/MCP-Project-GitOps.git` |
+| Services Repo | `https://github.com/g-sathish09/MCP-Project-ALL-services.git` |
 
 ---
 
@@ -190,7 +190,7 @@ argocd account update-password \
 ### Option A — HTTPS with token (GitHub PAT)
 
 ```bash
-argocd repo add https://github.com/QuntamVector/MCP-Project-GitOps.git \
+argocd repo add https://github.com/g-sathish09/MCP-Project-GitOps.git \
   --username QuntamVector \
   --password <your-github-pat>
 ```
@@ -208,7 +208,7 @@ metadata:
     argocd.argoproj.io/secret-type: repository
 stringData:
   type: git
-  url: https://github.com/QuntamVector/MCP-Project-GitOps.git
+  url: https://github.com/g-sathish09/MCP-Project-GitOps.git
   username: QuntamVector
   password: <your-github-pat>
 EOF
@@ -436,7 +436,7 @@ argocd app sync <app-name> --force
 ### Repo connection error
 ```bash
 argocd repo list
-argocd repo get https://github.com/QuntamVector/MCP-Project-GitOps.git
+argocd repo get https://github.com/g-sathish09/MCP-Project-GitOps.git
 ```
 
 ### Reset admin password (if locked out)
@@ -476,6 +476,6 @@ EKS Cluster: quantamvector (ap-northeast-1)
     ├── mcp-api-gateway  ← Routes all /api/* traffic
     └── frontend         ← React + Nginx (public)
 
-GitHub: QuntamVector/MCP-Project-GitOps
+GitHub: g-sathish09/MCP-Project-GitOps
     └── argocd-apps.yaml  ← ArgoCD watches this repo
 ```

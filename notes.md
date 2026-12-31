@@ -568,7 +568,7 @@ argocd account update-password
 ### 3.5 Add GitHub Repository to ArgoCD
 
 ```bash
-argocd repo add https://github.com/QuntamVector/MCP-Project-GitOps.git \
+argocd repo add https://github.com/g-sathish09/MCP-Project-GitOps.git \
   --username <github-username> \
   --password <github-PAT>
 ```
