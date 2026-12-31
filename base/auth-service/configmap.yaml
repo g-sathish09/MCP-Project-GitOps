@@ -4,7 +4,7 @@ metadata:
   name: auth-service-config
   namespace: mcp-platform
 data:
-  POSTGRES_HOST: "quantamvector.crqai6ems4a2.ap-southeast-2.rds.amazonaws.com"
+  POSTGRES_HOST: "quntam.ct4a8wk4mqxs.ap-southeast-2.rds.amazonaws.com"
   POSTGRES_PORT: "5432"
   POSTGRES_DB: "postgres"
   POSTGRES_SSLMODE: "require"
