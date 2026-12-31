@@ -15,7 +15,7 @@ spec:
       serviceAccountName: mcp-control-plane
       containers:
         - name: mcp-control-plane
-          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/mcp-control-plane:d34100b28c827fcbef991acc585c197448a6bc69
+          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/mcp-control-plane:eb8d7112728849256ba8cf94297fb0743440dc29
           ports:
             - containerPort: 8008
           envFrom:
