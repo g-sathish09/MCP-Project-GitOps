@@ -186,10 +186,10 @@ Pod → Kubernetes ServiceAccount
 
 ```
 EKS Cluster
-   │ has OIDC provider (e.g., oidc.eks.ap-northeast-1.amazonaws.com/id/54010A...)
+   │ has OIDC provider (e.g., oidc.eks.ap-southeast-2.amazonaws.com/id/54010A...)
    │
 ServiceAccount (mcp-control-plane)
-   │ annotated with eks.amazonaws.com/role-arn: arn:aws:iam::508262720940:role/mcp-control-plane-role
+   │ annotated with eks.amazonaws.com/role-arn: arn:aws:iam::517452323623:role/mcp-control-plane-role
    │
 IAM Role (mcp-control-plane-role)
    │ Trust Policy: only allow this specific namespace/serviceaccount to assume it
@@ -211,7 +211,7 @@ metadata:
   name: mcp-control-plane
   namespace: mcp-platform
   annotations:
-    eks.amazonaws.com/role-arn: arn:aws:iam::508262720940:role/mcp-control-plane-role
+    eks.amazonaws.com/role-arn: arn:aws:iam::517452323623:role/mcp-control-plane-role
 ```
 
 ### Step 2 — Deployment references the ServiceAccount (`gitops/base/mcp-control-plane/deployment.yaml`)
@@ -249,7 +249,7 @@ subjects:
 ```json
 {
   "Principal": {
-    "Federated": "arn:aws:iam::508262720940:oidc-provider/oidc.eks..."
+    "Federated": "arn:aws:iam::517452323623:oidc-provider/oidc.eks..."
   },
   "Action": "sts:AssumeRoleWithWebIdentity",
   "Condition": {
@@ -264,7 +264,7 @@ subjects:
 
 EKS injects two environment variables into the pod:
 ```bash
-AWS_ROLE_ARN=arn:aws:iam::508262720940:role/mcp-control-plane-role
+AWS_ROLE_ARN=arn:aws:iam::517452323623:role/mcp-control-plane-role
 AWS_WEB_IDENTITY_TOKEN_FILE=/var/run/secrets/eks.amazonaws.com/serviceaccount/token
 ```
 `boto3` reads these automatically — **no code changes needed**.
@@ -376,7 +376,7 @@ argocd version         # ArgoCD CLI
 ```bash
 eksctl create cluster \
   --name quantamvector \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --nodegroup-name workers \
   --node-type t3.medium \
   --nodes 3 \
@@ -392,7 +392,7 @@ eksctl create cluster \
 
 ```bash
 aws eks update-kubeconfig \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --name quantamvector
 ```
 
@@ -402,12 +402,12 @@ aws eks update-kubeconfig \
 # Get OIDC issuer URL
 aws eks describe-cluster \
   --name quantamvector \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --query "cluster.identity.oidc.issuer" \
   --output text
 
 # Should return something like:
-# https://oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3
+# https://oidc.eks.ap-southeast-2.amazonaws.com/id/54010A8680852B657EC215C7264F77E3
 
 # Verify OIDC provider exists in IAM
 aws iam list-open-id-connect-providers
@@ -416,7 +416,7 @@ aws iam list-open-id-connect-providers
 If missing, create it:
 ```bash
 eksctl utils associate-iam-oidc-provider \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --cluster quantamvector \
   --approve
 ```
@@ -456,7 +456,7 @@ aws iam create-policy \
 ```bash
 OIDC_ID=$(aws eks describe-cluster \
   --name quantamvector \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --query "cluster.identity.oidc.issuer" \
   --output text | cut -d '/' -f5)
 
@@ -475,13 +475,13 @@ cat > trust-policy.json << EOF
     {
       "Effect": "Allow",
       "Principal": {
-        "Federated": "arn:aws:iam::${ACCOUNT_ID}:oidc-provider/oidc.eks.ap-northeast-1.amazonaws.com/id/${OIDC_ID}"
+        "Federated": "arn:aws:iam::${ACCOUNT_ID}:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/${OIDC_ID}"
       },
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
         "StringEquals": {
-          "oidc.eks.ap-northeast-1.amazonaws.com/id/${OIDC_ID}:sub": "system:serviceaccount:mcp-platform:mcp-control-plane",
-          "oidc.eks.ap-northeast-1.amazonaws.com/id/${OIDC_ID}:aud": "sts.amazonaws.com"
+          "oidc.eks.ap-southeast-2.amazonaws.com/id/${OIDC_ID}:sub": "system:serviceaccount:mcp-platform:mcp-control-plane",
+          "oidc.eks.ap-southeast-2.amazonaws.com/id/${OIDC_ID}:aud": "sts.amazonaws.com"
         }
       }
     }
@@ -741,7 +741,7 @@ env | grep AWS
 # Should show AWS_ROLE_ARN and AWS_WEB_IDENTITY_TOKEN_FILE
 
 # Test AWS call
-python3 -c "import boto3; print(boto3.client('eks', region_name='ap-northeast-1').list_clusters())"
+python3 -c "import boto3; print(boto3.client('eks', region_name='ap-southeast-2').list_clusters())"
 ```
 
 ### 9.4 Test API Endpoints

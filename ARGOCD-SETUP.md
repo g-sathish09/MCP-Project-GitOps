@@ -9,9 +9,9 @@ This guide covers installing ArgoCD on your EKS cluster, retrieving the initial 
 | Field | Value |
 |-------|-------|
 | Cluster Name | `quantamvector` |
-| Region | `ap-northeast-1` |
-| Account ID | `508262720940` |
-| OIDC Provider | `oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3` |
+| Region | `ap-southeast-2` |
+| Account ID | `517452323623` |
+| OIDC Provider | `oidc.eks.ap-southeast-2.amazonaws.com/id/54010A8680852B657EC215C7264F77E3` |
 | Namespace | `mcp-platform` |
 | GitOps Repo | `https://github.com/g-sathish09/MCP-Project-GitOps.git` |
 | Services Repo | `https://github.com/g-sathish09/MCP-Project-ALL-services.git` |
@@ -28,7 +28,7 @@ This guide covers installing ArgoCD on your EKS cluster, retrieving the initial 
 
 ```bash
 aws eks update-kubeconfig \
-  --region ap-northeast-1 \
+  --region ap-southeast-2 \
   --name quantamvector
 
 kubectl config current-context
@@ -279,13 +279,13 @@ cat > trust-policy.json << 'EOF'
     {
       "Effect": "Allow",
       "Principal": {
-        "Federated": "arn:aws:iam::508262720940:oidc-provider/oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3"
+        "Federated": "arn:aws:iam::517452323623:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/54010A8680852B657EC215C7264F77E3"
       },
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
         "StringEquals": {
-          "oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3:sub": "system:serviceaccount:mcp-platform:mcp-control-plane",
-          "oidc.eks.ap-northeast-1.amazonaws.com/id/54010A8680852B657EC215C7264F77E3:aud": "sts.amazonaws.com"
+          "oidc.eks.ap-southeast-2.amazonaws.com/id/54010A8680852B657EC215C7264F77E3:sub": "system:serviceaccount:mcp-platform:mcp-control-plane",
+          "oidc.eks.ap-southeast-2.amazonaws.com/id/54010A8680852B657EC215C7264F77E3:aud": "sts.amazonaws.com"
         }
       }
     }
@@ -303,7 +303,7 @@ aws iam create-role \
 ```bash
 aws iam attach-role-policy \
   --role-name mcp-control-plane-role \
-  --policy-arn arn:aws:iam::508262720940:policy/mcp-control-plane-eks-policy
+  --policy-arn arn:aws:iam::517452323623:policy/mcp-control-plane-eks-policy
 ```
 
 ### Step 4 — Apply RBAC + ServiceAccount
@@ -455,7 +455,7 @@ kubectl rollout restart deployment argocd-server -n argocd
 ## Architecture Reference
 
 ```
-EKS Cluster: quantamvector (ap-northeast-1)
+EKS Cluster: quantamvector (ap-southeast-2)
 ├── namespace: argocd
 │   ├── argocd-server                    ← UI + API
 │   ├── argocd-repo-server               ← Pulls from GitHub
@@ -465,7 +465,7 @@ EKS Cluster: quantamvector (ap-northeast-1)
 └── namespace: mcp-platform
     ├── platform-config  (ConfigMap)
     ├── redis
-    ├── auth-service     → RDS PostgreSQL (quantamvectordb.crqai6ems4a2.ap-northeast-1.rds.amazonaws.com)
+    ├── auth-service     → RDS PostgreSQL (quantamvectordb.crqai6ems4a2.ap-southeast-2.rds.amazonaws.com)
     ├── mcp-control-plane → K8s API + EKS API (IRSA)
     ├── model-service    → OpenAI GPT-4o
     ├── ai-assistant     → OpenAI GPT-4o-mini
