@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: recommendation-engine
-          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/recommendation-engine:eb8d7112728849256ba8cf94297fb0743440dc29
+          image: 517452323623.dkr.ecr.ap-southeast-2.amazonaws.com/mcp-platform/recommendation-engine:01641434f4b27cad4136130ba47edba9afd891db
           ports:
             - containerPort: 8004
           envFrom:
